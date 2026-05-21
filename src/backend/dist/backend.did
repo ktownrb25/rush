@@ -1,0 +1,1048 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type WatchParty = 
+ record {
+   contentId: text;
+   contentType: text;
+   createdAt: int;
+   hostId: principal;
+   id: text;
+   isLive: bool;
+   participants: vec principal;
+   title: text;
+ };
+type WatchHistoryEntry = 
+ record {
+   objectStorageId: opt text;
+   thumbnailUrl: text;
+   title: text;
+   videoId: text;
+   videoType: VideoType;
+   watchedAt: int;
+ };
+type ViewerEngagement = 
+ record {
+   interactions: nat;
+   score: nat;
+   streamId: text;
+   username: text;
+   viewer: principal;
+   watchSeconds: nat;
+ };
+type VideoType = 
+ variant {
+   long;
+   short;
+ };
+type Video = 
+ record {
+   commentCount: nat;
+   description: text;
+   engagementScore: nat;
+   hasAds: bool;
+   id: text;
+   is4K: bool;
+   likeCount: nat;
+   objectStorageId: opt text;
+   thumbnailUrl: text;
+   title: text;
+   uploadTime: Time;
+   uploader: principal;
+   videoType: VideoType;
+   videoUrl: text;
+   viewCount: nat;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   accountType: opt AccountType;
+   adOptIn: bool;
+   avatarUrl: opt text;
+   bio: text;
+   displayName: text;
+   earnings: CreatorEarnings;
+   followers: nat;
+   following: nat;
+   friends: vec principal;
+   has4KStreaming: bool;
+   isNewStreamer: bool;
+   isVerifiedCreator: bool;
+   languagePreference: Language;
+   notificationPreferences: NotificationPreferences;
+   payoutMethods: vec PayoutMethod;
+   rtmpStreamKey: opt text;
+   streamCount: nat;
+   uploadedVideos: vec text;
+   username: text;
+ };
+type UserLoyalty = 
+ record {
+   points: nat;
+   tier: LoyaltyTier;
+   totalComments: nat;
+   totalLikes: nat;
+   totalShares: nat;
+   totalWatchSeconds: nat;
+   userId: principal;
+ };
+type UpvoteResult = 
+ variant {
+   err: text;
+   ok: record {
+         upvoteCount: nat;
+         upvoted: bool;
+       };
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Time = int;
+type Subscription = 
+ record {
+   creator: principal;
+   id: text;
+   isActive: bool;
+   startTime: Time;
+   subscriber: principal;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type StreamStats = 
+ record {
+   allTimePeak: nat;
+   liveNow: nat;
+   totalViewers: nat;
+ };
+type StreamSource = 
+ variant {
+   rtmp;
+   web;
+ };
+type StreamClip = 
+ record {
+   clipUrl: text;
+   createdAt: int;
+   creatorId: principal;
+   endTime: int;
+   hypeScore: nat;
+   id: text;
+   shareCount: nat;
+   startTime: int;
+   streamId: text;
+   title: text;
+ };
+type StreamCategory = 
+ variant {
+   dj;
+   gaming;
+   irl;
+   justChatting;
+ };
+type StreamAssistantData = 
+ record {
+   burnoutRiskScore: nat;
+   engagementScore: nat;
+   generatedAt: int;
+   growthBottlenecks: vec text;
+   lowEngagementAlerts: vec text;
+   peakViewers: nat;
+   pollSuggestions: vec text;
+   streamId: text;
+   suggestedTags: vec text;
+   suggestedTitle: text;
+   toxicityAlerts: nat;
+ };
+type SimulcastConfig = 
+ record {
+   enableKick: bool;
+   enableTwitch: bool;
+   enableYoutube: bool;
+   kickKey: text;
+   twitchKey: text;
+   userId: principal;
+   youtubeKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type RichChatMsg = 
+ record {
+   badgeTier: opt text;
+   content: text;
+   id: text;
+   sender: principal;
+   streamId: text;
+   timestamp: int;
+   username: text;
+ };
+type ReportedContent = 
+ variant {
+   comment: text;
+   forumPost: text;
+   stream: text;
+   user: principal;
+   video: text;
+ };
+type ReportStatus = 
+ variant {
+   dismissed;
+   pending;
+   resolved;
+   reviewed;
+ };
+type ReportCategory = 
+ variant {
+   copyright;
+   harassment;
+   inappropriateContent;
+   spam;
+ };
+type ReactionType = 
+ variant {
+   angry;
+   haha;
+   like;
+   love;
+   sad;
+   wow;
+ };
+type RTMPConnectionLog = 
+ record {
+   category: opt StreamCategory;
+   creator: principal;
+   endTime: opt Time;
+   errorMessage: opt text;
+   id: nat;
+   is4K: bool;
+   isUltraLowLatency: bool;
+   startTime: Time;
+   status: variant {
+             active;
+             completed;
+             failed;
+           };
+   streamId: opt text;
+   streamKey: text;
+   streamTitle: opt text;
+   viewerCount: nat;
+ };
+type RSVP = 
+ record {
+   attending: bool;
+   inviteCode: text;
+   name: text;
+   timestamp: Time;
+ };
+type PublicProfile = 
+ record {
+   avatarUrl: opt text;
+   bio: text;
+   displayName: text;
+   followerCount: nat;
+   followingCount: nat;
+   isLive: bool;
+   isMonetized: bool;
+   isVerifiedCreator: bool;
+   "principal": principal;
+   streamCount: nat;
+   subscriberCount: nat;
+   totalVideoCount: nat;
+   totalViewCount: nat;
+   username: text;
+ };
+type PayoutType = 
+ variant {
+   bankAccount;
+   cashapp;
+   paypal;
+ };
+type PayoutMethod = 
+ record {
+   addedTime: Time;
+   details: PayoutDetails;
+   id: text;
+   isVerified: bool;
+   lastUpdated: Time;
+   "type": PayoutType;
+ };
+type PayoutDetails = 
+ variant {
+   bankAccount: BankAccountDetails;
+   cashapp: CashAppDetails;
+   paypal: PayPalDetails;
+ };
+type PaymentRecord = 
+ record {
+   amount: nat;
+   id: text;
+   referenceId: opt text;
+   timestamp: Time;
+   "type": variant {
+             adRevenue;
+             subscription;
+             viewPayment;
+           };
+   user: principal;
+ };
+type PayPalDetails = 
+ record {
+   email: text;
+   encryptedToken: text;
+ };
+type NotificationPreferences = 
+ record {
+   commentNotifications: bool;
+   friendRequestNotifications: bool;
+   importantUpdates: bool;
+   likeNotifications: bool;
+   liveStreamNotifications: bool;
+   newUploadNotifications: bool;
+   notificationFrequency: NotificationFrequency;
+   pushNotificationsEnabled: bool;
+   quietHoursEnd: opt nat;
+   quietHoursStart: opt nat;
+   subscriptionNotifications: bool;
+ };
+type NotificationFrequency = 
+ variant {
+   dailyDigest;
+   instant;
+   weekly;
+ };
+type Notification = 
+ record {
+   id: text;
+   message: text;
+   read: bool;
+   timestamp: Time;
+   user: principal;
+ };
+type NewsfeedPost = 
+ record {
+   author: principal;
+   commentCount: nat;
+   content: text;
+   id: text;
+   likeCount: nat;
+   referenceId: opt text;
+   timestamp: Time;
+   "type": variant {
+             status;
+             stream;
+             video;
+           };
+ };
+type NewsfeedComment = 
+ record {
+   author: principal;
+   content: text;
+   id: text;
+   postId: text;
+   timestamp: Time;
+ };
+type ModerationAction = 
+ record {
+   action: ModActionType;
+   duration: opt nat;
+   id: text;
+   moderator: principal;
+   reason: text;
+   targetUser: principal;
+   timestamp: Time;
+ };
+type ModActionType = 
+ variant {
+   ban;
+   contentRemoval;
+   timeout;
+   warning;
+ };
+type LoyaltyTier = 
+ variant {
+   bronze;
+   gold;
+   platinum;
+   silver;
+ };
+type LiveStream = 
+ record {
+   category: StreamCategory;
+   chatMessages: vec text;
+   coHosts: vec principal;
+   engagementScore: nat;
+   hasAds: bool;
+   id: text;
+   is4K: bool;
+   isLive: bool;
+   isPromoted: bool;
+   isUltraLowLatency: bool;
+   lastHeartbeat: int;
+   rtmpUrl: text;
+   source: StreamSource;
+   startTime: Time;
+   streamUrl: text;
+   streamer: principal;
+   thumbnailUrl: text;
+   title: text;
+   viewerCount: nat;
+ };
+type Language = 
+ variant {
+   chinese;
+   english;
+   french;
+   german;
+   japanese;
+   korean;
+   portuguese;
+   spanish;
+ };
+type InviteCode = 
+ record {
+   code: text;
+   created: Time;
+   used: bool;
+ };
+type InvitationStatus = 
+ variant {
+   accepted;
+   cancelled;
+   declined;
+   pending;
+ };
+type GroupV2 = 
+ record {
+   bannedMembers: vec principal;
+   createdAt: Time;
+   creator: principal;
+   description: text;
+   game: opt GroupGame;
+   id: text;
+   members: vec principal;
+   moderators: vec principal;
+   name: text;
+   posts: vec text;
+ };
+type GroupPostV2 = 
+ record {
+   author: principal;
+   commentCount: nat;
+   content: text;
+   groupId: text;
+   id: text;
+   likeCount: nat;
+   likedBy: vec principal;
+   timestamp: Time;
+ };
+type GroupPost = 
+ record {
+   author: principal;
+   content: text;
+   groupId: text;
+   id: text;
+   timestamp: Time;
+ };
+type GroupGame = 
+ record {
+   gameCover: text;
+   gameId: text;
+   gameName: text;
+   gameSource: GameSource;
+ };
+type GroupEmote = 
+ record {
+   groupId: text;
+   id: text;
+   name: text;
+   storageId: text;
+   timestamp: int;
+   uploadedBy: principal;
+ };
+type GroupComment = 
+ record {
+   author: principal;
+   content: text;
+   groupId: text;
+   id: text;
+   postId: text;
+   timestamp: Time;
+ };
+type GroupBadge = 
+ record {
+   assignedTo: vec principal;
+   description: text;
+   groupId: text;
+   id: text;
+   name: text;
+   storageId: text;
+   timestamp: int;
+   uploadedBy: principal;
+ };
+type Group = 
+ record {
+   creator: principal;
+   description: text;
+   id: text;
+   members: vec principal;
+   name: text;
+   posts: vec text;
+ };
+type GameSource = 
+ variant {
+   igdb;
+   rawg;
+ };
+type GameCategory = 
+ record {
+   games: vec Game;
+   id: text;
+   isNewRelease: bool;
+   isTrending: bool;
+   lastUpdated: Time;
+   name: text;
+   popularityScore: nat;
+ };
+type Game = 
+ record {
+   category: text;
+   id: text;
+   isNewRelease: bool;
+   isTrending: bool;
+   lastUpdated: Time;
+   name: text;
+   popularityScore: nat;
+ };
+type FriendStatus = 
+ variant {
+   friends;
+   none;
+   pendingIncoming;
+   pendingOutgoing;
+ };
+type FriendRequest = 
+ record {
+   from: principal;
+   fromAvatarUrl: text;
+   fromUsername: text;
+   timestamp: int;
+ };
+type FriendInfo = 
+ record {
+   avatarUrl: text;
+   displayName: text;
+   lastActivity: int;
+   "principal": principal;
+   username: text;
+ };
+type ForumPost = 
+ record {
+   author: principal;
+   category: ForumCategory;
+   content: text;
+   id: text;
+   replies: vec text;
+   timestamp: Time;
+   title: text;
+   upvoteCount: nat;
+   upvoters: vec principal;
+ };
+type ForumCategory = 
+ variant {
+   featureSuggestion;
+   generalDiscussion;
+   issueReport;
+ };
+type FeaturedCreator = 
+ record {
+   avatarUrl: text;
+   engagementScore: nat;
+   followerCount: nat;
+   isLive: bool;
+   "principal": principal;
+   username: text;
+   viewerCount: nat;
+ };
+type DirectMessage = 
+ record {
+   content: text;
+   id: text;
+   isRead: bool;
+   recipient: principal;
+   sender: principal;
+   timestamp: int;
+ };
+type CreatorEarnings = 
+ record {
+   adRevenue: nat;
+   payoutHistory: vec PaymentRecord;
+   subscriptionRevenue: nat;
+   totalEarnings: nat;
+   viewPayments: nat;
+ };
+type ConversationSummary = 
+ record {
+   lastMessage: text;
+   lastTimestamp: int;
+   otherUser: principal;
+   otherUsername: text;
+   unreadCount: nat;
+ };
+type ContentReport = 
+ record {
+   category: ReportCategory;
+   description: text;
+   id: text;
+   moderatorNotes: opt text;
+   reportedContent: ReportedContent;
+   reporter: principal;
+   status: ReportStatus;
+   timestamp: Time;
+ };
+type ContactInquiry = 
+ record {
+   company: text;
+   createdAt: int;
+   email: text;
+   id: nat;
+   inquiryType: text;
+   message: text;
+   submitterName: text;
+ };
+type Comment = 
+ record {
+   author: principal;
+   content: text;
+   id: text;
+   likeCount: nat;
+   parentId: opt text;
+   replies: vec text;
+   timestamp: Time;
+   videoId: text;
+ };
+type CoStreamInvitation = 
+ record {
+   id: text;
+   invitee: principal;
+   inviter: principal;
+   status: InvitationStatus;
+   streamId: text;
+   timestamp: Time;
+ };
+type CashAppDetails = 
+ record {
+   encryptedToken: text;
+   username: text;
+ };
+type BankAccountDetails = 
+ record {
+   accountHolderName: text;
+   accountNumber: text;
+   bankName: text;
+   encryptedToken: text;
+   routingNumber: text;
+ };
+type AccountType = 
+ variant {
+   both;
+   creator;
+   viewer;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  acceptCoStreamInvitation: (invitationId: text) -> ();
+  acceptFriendRequest: (fromUser: principal) -> ();
+  addBookmark: (videoId: text) -> (variant {
+                                     err: text;
+                                     ok;
+                                   });
+  addComment: (comment: Comment) -> ();
+  addGame: (game: Game) -> ();
+  addGameCategory: (category: GameCategory) -> ();
+  addGroupComment: (groupId: text, postId: text, content: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  addNotification: (notification: Notification) -> ();
+  addPaymentRecord: ("record": PaymentRecord) -> ();
+  addPayoutMethod: (method: PayoutMethod) -> ();
+  addReaction: (contentId: text, contentType: text, reactionType:
+   ReactionType) -> ();
+  addToWatchHistory: (videoId: text, title: text, thumbnailUrl: text,
+   videoType: VideoType, objectStorageId: opt text) -> ();
+  addWatchPoints: (seconds: nat) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  assignGroupBadge: (groupId: text, badgeId: text, memberPrincipal:
+   principal) -> (variant {
+                    err: text;
+                    ok;
+                  });
+  banMember: (groupId: text, member: principal) -> (variant {
+                                                      err: text;
+                                                      ok;
+                                                    });
+  banUser: (userToBan: principal) -> ();
+  cancelCoStreamInvitation: (invitationId: text) -> ();
+  clearWatchHistory: () -> ();
+  commentOnPost: (postId: text, commentId: text, content: text) -> ();
+  confirmRtmpLive: (streamId: text, streamKey: text) -> (bool);
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createForumPost: (post: ForumPost) -> ();
+  createGroup: (group: Group) -> ();
+  createGroupPost: (post: GroupPost) -> ();
+  createGroupPostV2: (postId: text, groupId: text, content: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  createGroupV2: (id: text, name: text, description: text, gameId: text,
+   gameName: text, gameCover: text, gameSource: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  createModerationAction: (action: ModerationAction) -> ();
+  createNewsfeedPost: (post: NewsfeedPost) -> ();
+  createStreamClip: (streamId: text, startTime: int, endTime: int, title:
+   text, clipUrl: text) -> (variant {
+                              err: text;
+                              ok: text;
+                            });
+  createWatchParty: (contentId: text, contentType: text, title: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  declineCoStreamInvitation: (invitationId: text) -> ();
+  declineFriendRequest: (fromUser: principal) -> ();
+  decrementViewerCount: (streamId: text) -> ();
+  deleteClip: (clipId: text) -> (variant {
+                                   err: text;
+                                   ok;
+                                 });
+  deleteComment: (commentId: text) -> ();
+  deleteConversation: (withUser: principal) -> ();
+  deleteForumPost: (postId: text) -> ();
+  deleteGame: (gameId: text) -> ();
+  deleteGameCategory: (categoryId: text) -> ();
+  deleteGroupBadge: (groupId: text, badgeId: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  deleteGroupEmote: (groupId: text, emoteId: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  deletePayoutMethod: (methodId: text) -> ();
+  deleteVideo: (videoId: text) -> ();
+  demoteModerator: (groupId: text, member: principal) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  endLiveStream: (streamId: text) -> ();
+  endWatchParty: (partyId: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  followUser: (userToFollow: principal) -> ();
+  generateInviteCode: () -> (text);
+  generateRtmpStreamKey: () -> (text);
+  generateStreamAssistantData: (streamId: text) -> (StreamAssistantData);
+  get4KLiveStreams: () -> (vec LiveStream) query;
+  get4KRecommendedStreams: () -> (vec LiveStream) query;
+  get4KRisingNewStreamers: () -> (vec LiveStream) query;
+  get4KRtmpStreams: () -> (vec LiveStream) query;
+  get4KVideos: () -> (vec Video) query;
+  getActiveRtmpStreams: () -> (vec LiveStream) query;
+  getActiveSubscriptions: () -> (vec Subscription) query;
+  getActiveWatchParties: () -> (vec WatchParty) query;
+  getAllClips: () -> (vec StreamClip) query;
+  getAllGroupsV2: () -> (vec GroupV2) query;
+  getAllRSVPs: () -> (vec RSVP) query;
+  getAllVideos: () -> (vec Video) query;
+  getBookmarkedVideoIds: () -> (vec text) query;
+  getCallerLoyalty: () -> (opt UserLoyalty) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChatMessages: (streamId: text) -> (vec text) query;
+  getClipMods: (streamer: principal) -> (vec principal) query;
+  getCoStreamInvitations: () -> (vec CoStreamInvitation) query;
+  getComments: (videoId: text) -> (vec Comment) query;
+  getContactInquiries: () -> (vec ContactInquiry) query;
+  getContentReports: () -> (vec ContentReport) query;
+  getConversationWithUser: (withUser: principal) -> (vec DirectMessage) query;
+  getCreatorClips: (creatorId: principal) -> (vec StreamClip) query;
+  getCreatorSubscribers: (creator: principal) -> (vec Subscription) query;
+  getEarningsDashboard: () -> (opt CreatorEarnings) query;
+  getFeaturedCreators: () -> (vec FeaturedCreator) query;
+  getForumPosts: () -> (vec ForumPost) query;
+  getForumPostsByCategory: (category: ForumCategory) -> (vec ForumPost) query;
+  getFriendRequests: () -> (vec FriendRequest) query;
+  getFriendStatus: (user: principal) -> (FriendStatus) query;
+  getFriendsList: () -> (vec FriendInfo) query;
+  getGameCategories: () -> (vec GameCategory) query;
+  getGameCategoriesWithSeed: () -> (vec GameCategory);
+  getGames: () -> (vec Game) query;
+  getGroup: (groupId: text) -> (opt Group) query;
+  getGroupBadges: (groupId: text) -> (vec GroupBadge) query;
+  getGroupComments: (postId: text) -> (vec GroupComment) query;
+  getGroupEmotes: (groupId: text) -> (vec GroupEmote) query;
+  getGroupMembers: (groupId: text, offset: nat, limit: nat) ->
+   (vec principal) query;
+  getGroupPosts: (groupId: text) -> (vec GroupPost) query;
+  getGroupPostsPaginated: (groupId: text, offset: nat, limit: nat) ->
+   (vec GroupPostV2) query;
+  getGroupPostsV2: (groupId: text) -> (vec GroupPostV2) query;
+  getGroupV2: (groupId: text) -> (opt GroupV2) query;
+  getGroupsByGame: (gameId: text) -> (vec GroupV2) query;
+  getInbox: () -> (vec ConversationSummary) query;
+  getInviteCodes: () -> (vec InviteCode) query;
+  getLanguagePreference: () -> (opt Language) query;
+  getLiveStream: (streamId: text) -> (opt LiveStream) query;
+  getLiveStreamLikes: (streamId: text) -> (nat) query;
+  getLiveStreamsByCategory: (category: StreamCategory) ->
+   (vec LiveStream) query;
+  getLongVideos: () -> (vec Video) query;
+  getLoyaltyProfile: (userId: principal) -> (opt UserLoyalty) query;
+  getMemberBadges: (groupId: text, memberPrincipal: principal) ->
+   (vec GroupBadge) query;
+  getModerationActions: () -> (vec ModerationAction) query;
+  getMyReaction: (contentId: text, contentType: text, userId: principal) ->
+   (opt text) query;
+  getMyReports: () -> (vec ContentReport) query;
+  getNewsfeed: () -> (vec NewsfeedPost) query;
+  getNewsfeedPost: (postId: text) -> (opt NewsfeedPost) query;
+  getNotificationPreferences: () -> (opt NotificationPreferences) query;
+  getNotifications: () -> (vec Notification) query;
+  getPaymentRecords: () -> (vec PaymentRecord) query;
+  getPayoutMethods: () -> (vec PayoutMethod) query;
+  getPostComments: (postId: text) -> (vec NewsfeedComment) query;
+  getProfileClips: (userId: principal) -> (vec StreamClip) query;
+  getProfileVideos: (userId: principal) -> (vec Video) query;
+  getPublicProfile: (user: principal) -> (opt PublicProfile) query;
+  getReactions: (contentId: text, contentType: text) ->
+   (vec record {
+          text;
+          nat;
+        }) query;
+  getRecommendedStreams: () -> (vec LiveStream) query;
+  getRecommendedVideos: () -> (vec Video) query;
+  getRichChatMessageCount: (streamId: text) -> (nat) query;
+  getRichChatMessages: (streamId: text, limit: nat) ->
+   (vec RichChatMsg) query;
+  getRisingNewStreamers: () -> (vec LiveStream) query;
+  getRtmpConnectionLogs: () -> (vec RTMPConnectionLog) query;
+  getRtmpServerUrl: () -> (text) query;
+  getRtmpStreamKey: () -> (opt text) query;
+  getShareCount: (contentId: text, contentType: text) -> (nat) query;
+  getShortVideos: () -> (vec Video) query;
+  getSimulcastConfig: () -> (opt SimulcastConfig) query;
+  getStreamAssistantData: (streamId: text) -> (opt StreamAssistantData) query;
+  getStreamClips: (streamId: text) -> (vec StreamClip) query;
+  getStreamLeaderboard: (streamId: text) -> (vec ViewerEngagement) query;
+  getStreamStats: () -> (StreamStats) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getUltraLowLatencyRecommendedStreams: () -> (vec LiveStream) query;
+  getUltraLowLatencyRtmpStreams: () -> (vec LiveStream) query;
+  getUltraLowLatencyStreams: () -> (vec LiveStream) query;
+  getUnreadDMCount: () -> (nat) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getVideo: (videoId: text) -> (opt Video) query;
+  getVideosByType: (videoType: VideoType) -> (vec Video) query;
+  getWatchHistory: () -> (vec WatchHistoryEntry) query;
+  getWatchParty: (partyId: text) -> (opt WatchParty) query;
+  hasLikedPost: (postId: text) -> (bool) query;
+  hasLikedStream: (streamId: text) -> (bool) query;
+  incrementViewerCount: (streamId: text) -> ();
+  initializeGameCategories: () -> ();
+  isBookmarked: (videoId: text) -> (bool) query;
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  joinGroup: (groupId: text) -> ();
+  joinGroupV2: (groupId: text) -> (variant {
+                                     err: text;
+                                     ok;
+                                   });
+  joinWatchParty: (partyId: text) -> (variant {
+                                        err: text;
+                                        ok;
+                                      });
+  kickMember: (groupId: text, member: principal) -> (variant {
+                                                       err: text;
+                                                       ok;
+                                                     });
+  leaveGroup: (groupId: text) -> (variant {
+                                    err: text;
+                                    ok;
+                                  });
+  leaveWatchParty: (partyId: text) -> (variant {
+                                         err: text;
+                                         ok;
+                                       });
+  likeGroupPost: (groupId: text, postId: text) -> (variant {
+                                                     err: text;
+                                                     ok;
+                                                   });
+  likePost: (postId: text) -> ();
+  likeStream: (streamId: text) -> ();
+  likeVideo: (videoId: text) -> ();
+  markConversationRead: (withUser: principal) -> ();
+  markNotificationAsRead: (notificationId: text) -> ();
+  muteUser: (userToMute: principal) -> ();
+  promoteModerator: (groupId: text, member: principal) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  recordLoyaltyComment: () -> ();
+  recordLoyaltyLike: () -> ();
+  recordLoyaltyShare: () -> ();
+  recordToxicityAlert: (streamId: text, message: text) -> ();
+  recordViewerEngagement: (streamId: text, watchSeconds: nat, interactions:
+   nat) -> ();
+  registerRtmpStream: (stream: LiveStream) -> ();
+  removeBookmark: (videoId: text) -> (variant {
+                                        err: text;
+                                        ok;
+                                      });
+  removeFriend: (user: principal) -> ();
+  removeReaction: (contentId: text, contentType: text) -> ();
+  removeUpvoteForumPost: (postId: text) -> (UpvoteResult);
+  reportContent: (report: ContentReport) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  saveSimulcastConfig: (twitchKey: text, youtubeKey: text, kickKey: text,
+   enableTwitch: bool, enableYoutube: bool, enableKick: bool) -> ();
+  searchGroups: (q: text) -> (vec GroupV2) query;
+  sendChatMessage: (streamId: text, message: text) -> ();
+  sendCoStreamInvitation: (invitation: CoStreamInvitation) -> ();
+  sendDirectMessage: (recipient: principal, content: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  sendFriendRequest: (toUser: principal) -> ();
+  sendRichChatMessage: (streamId: text, username: text, content: text,
+   badgeTier: opt text) -> (variant {
+                              err: text;
+                              ok: text;
+                              rateLimited;
+                            });
+  setStreamLive: (streamId: text) -> ();
+  setStreamOffline: (streamId: text) -> ();
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  setUserVerificationStatus: (user: principal, isVerified: bool) -> ();
+  shareClip: (clipId: text) -> (variant {
+                                  err: text;
+                                  ok;
+                                });
+  shareContent: (contentId: text, contentType: text) -> (nat);
+  startLiveStream: (stream: LiveStream) -> ();
+  submitContactInquiry: (name: text, email: text, company: text, inquiryType:
+   text, message: text) -> (nat);
+  submitRSVP: (name: text, attending: bool, inviteCode: text) -> ();
+  subscribeToCreator: (creator: principal) -> ();
+  trackPeakViewers: (count: nat) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  unbanUser: (userToUnban: principal) -> ();
+  unfollowUser: (userToUnfollow: principal) -> ();
+  unlikePost: (postId: text) -> ();
+  unlikeStream: (streamId: text) -> ();
+  unlikeVideo: (videoId: text) -> ();
+  unmuteUser: (userToUnmute: principal) -> ();
+  updateAdOptInStatus: (adOptIn: bool) -> ();
+  updateClipMods: (approvedMods: vec principal) -> (variant {
+                                                      err: text;
+                                                      ok;
+                                                    });
+  updateGame: (game: Game) -> ();
+  updateGameCategory: (category: GameCategory) -> ();
+  updateGroup: (groupId: text, name: text, description: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  updateLanguagePreference: (language: Language) -> ();
+  updateNotificationPreferences: (preferences: NotificationPreferences) -> ();
+  updatePayoutMethod: (methodId: text, method: PayoutMethod) -> ();
+  updateReportStatus: (reportId: text, status: ReportStatus, moderatorNotes:
+   opt text) -> ();
+  updateRtmpLiveStatus: (streamId: text, streamKey: text) -> (bool);
+  updateStreamUrl: (streamId: text, newUrl: text) -> (bool);
+  updateVideo: (videoId: text, video: Video) -> ();
+  uploadGroupBadge: (groupId: text, name: text, description: text, storageId:
+   text) -> (variant {
+               err: text;
+               ok: GroupBadge;
+             });
+  uploadGroupEmote: (groupId: text, name: text, storageId: text) ->
+   (variant {
+      err: text;
+      ok: GroupEmote;
+    });
+  uploadVideo: (video: Video) -> ();
+  upvoteForumPost: (postId: text) -> (UpvoteResult);
+}

@@ -1,0 +1,26 @@
+{
+  "overview": "Rush is a next-generation live streaming and social media platform built on the Internet Computer. It features ultra-low latency 4K live streaming, short and long-form video uploads, TikTok-style recommendation algorithms, robust social networking, advanced monetization, and extensive creator tools — all with a neon orange and yellow brand identity.",
+  "features": [
+    "4K live streaming with RTMP support for OBS/Streamlabs",
+    "Short and long-form video uploads with feeds",
+    "TikTok-style For-You algorithm",
+    "Friends system with direct messaging",
+    "Groups with custom emotes and badges",
+    "Stream viewer leaderboard ranked by engagement",
+    "Live chat with loyalty badges (Bronze/Silver/Gold/Platinum)",
+    "Creator subscriptions and monetization",
+    "Watch history, bookmarks, and explore page",
+    "Community forum, Help Center, Terms of Service, and Whitepaper"
+  ],
+  "category": "entertainment",
+  "tags": [
+    "streaming",
+    "social",
+    "video",
+    "live",
+    "creator",
+    "community",
+    "gaming"
+  ],
+  "last_updated": "2026-05-20T01:05:34.177Z"
+}

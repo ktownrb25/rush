@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── RUSH Neon Glow CSS Variables ─────────────────────────────── */
+:root {
+  --glow-orange: oklch(0.72 0.3 45);
+  --glow-yellow: oklch(0.9 0.24 95);
+  --glow-orange-raw: #ff6500;
+  --glow-yellow-raw: #ffe500;
+}
+
+/* ── Neon Glow Utility Classes ────────────────────────────────── */
+@layer utilities {
+  .neon-glow-orange {
+    box-shadow: 0 0 8px oklch(0.72 0.3 45 / 0.7), 0 0 16px
+      oklch(0.72 0.3 45 / 0.5), 0 0 32px oklch(0.72 0.3 45 / 0.3);
+  }
+
+  .neon-glow-yellow {
+    box-shadow: 0 0 8px oklch(0.9 0.24 95 / 0.7), 0 0 16px
+      oklch(0.9 0.24 95 / 0.5), 0 0 32px oklch(0.9 0.24 95 / 0.3);
+  }
+
+  .neon-glow-text {
+    text-shadow: 0 0 8px oklch(0.72 0.3 45 / 0.9), 0 0 16px
+      oklch(0.72 0.3 45 / 0.6), 0 0 32px oklch(0.9 0.24 95 / 0.4);
+  }
+
+  .hover-neon-glow {
+    transition: box-shadow 0.25s ease, transform 0.2s ease, filter 0.25s ease;
+  }
+
+  .hover-neon-glow:hover {
+    box-shadow: 0 0 8px oklch(0.72 0.3 45 / 0.8), 0 0 16px
+      oklch(0.72 0.3 45 / 0.6), 0 0 32px oklch(0.72 0.3 45 / 0.35), 0 0 64px
+      oklch(0.72 0.3 45 / 0.15);
+    transform: scale(1.02);
+  }
+
+  .neon-logo-hover {
+    transition: filter 0.25s ease, transform 0.2s ease;
+  }
+
+  .neon-logo-hover:hover {
+    filter: drop-shadow(0 0 6px oklch(0.72 0.3 45 / 0.9))
+      drop-shadow(0 0 14px oklch(0.72 0.3 45 / 0.6))
+      drop-shadow(0 0 28px oklch(0.9 0.24 95 / 0.35));
+    transform: scale(1.03);
+  }
+}
+
+/* ── Keyframes ────────────────────────────────────────────────── */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px oklch(0.72 0.3 45 / 0.8))
+      drop-shadow(0 0 14px oklch(0.72 0.3 45 / 0.5));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px oklch(0.72 0.3 45 / 1))
+      drop-shadow(0 0 28px oklch(0.72 0.3 45 / 0.7))
+      drop-shadow(0 0 48px oklch(0.9 0.24 95 / 0.45));
+    transform: scale(1.06);
+  }
+}
+
+@keyframes neon-progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes rush-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rush-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes heart-float {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(1.5);
+  }
+}
+
+.heart-float {
+  animation: heart-float 600ms ease-out forwards;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: 0.98 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0 0;
+    --primary: 0.65 0.28 45;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.88 0.22 100;
+    --secondary-foreground: 0.12 0 0;
+    --muted: 0.94 0 0;
+    --muted-foreground: 0.5 0 0;
+    --accent: 0.75 0.32 40;
+    --accent-foreground: 0.12 0 0;
+    --destructive: 0.6 0.24 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.88 0 0;
+    --input: 0.88 0 0;
+    --ring: 0.65 0.28 45;
+    --chart-1: 0.65 0.28 45;
+    --chart-2: 0.88 0.22 100;
+    --chart-3: 0.75 0.32 40;
+    --chart-4: 0.78 0.2 70;
+    --chart-5: 0.82 0.18 55;
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.65 0.28 45;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.94 0 0;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.28 45;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.72 0.3 45;
+    --primary-foreground: 0.1 0 0;
+    --secondary: 0.9 0.24 95;
+    --secondary-foreground: 0.1 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.65 0 0;
+    --accent: 0.8 0.33 40;
+    --accent-foreground: 0.1 0 0;
+    --destructive: 0.65 0.24 25;
+    --destructive-foreground: 0.12 0 0;
+    --border: 0.25 0 0;
+    --input: 0.25 0 0;
+    --ring: 0.72 0.3 45;
+    --chart-1: 0.72 0.3 45;
+    --chart-2: 0.9 0.24 95;
+    --chart-3: 0.8 0.33 40;
+    --chart-4: 0.82 0.22 70;
+    --chart-5: 0.86 0.2 55;
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.72 0.3 45;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.25 0 0;
+    --sidebar-ring: 0.72 0.3 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,0 +1,757 @@
+// Version: 1.0.0
+type AccountType__448164167 = {#both; #creator; #viewer};
+type BankAccountDetails__841750956 =
+  {
+    accountHolderName : Text;
+    accountNumber : Text;
+    bankName : Text;
+    encryptedToken : Text;
+    routingNumber : Text
+  };
+type CashAppDetails__940299459 = {encryptedToken : Text; username : Text};
+type CoStreamInvitation__759264613 =
+  {
+    id : Text;
+    invitee : Principal;
+    inviter : Principal;
+    status : InvitationStatus__449301335;
+    streamId : Text;
+    timestamp : Time__900049286
+  };
+type Comment__473346131 =
+  {
+    author : Principal;
+    content : Text;
+    id : Text;
+    likeCount : Nat;
+    parentId : ?Text;
+    replies : [Text];
+    timestamp : Time__900049286;
+    videoId : Text
+  };
+type ContactInquiry__938954691 =
+  {
+    company : Text;
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    inquiryType : Text;
+    message : Text;
+    submitterName : Text
+  };
+type ContentReport__1047027283 =
+  {
+    category : ReportCategory__634236143;
+    description : Text;
+    id : Text;
+    moderatorNotes : ?Text;
+    reportedContent : ReportedContent__131171056;
+    reporter : Principal;
+    status : ReportStatus__46397120;
+    timestamp : Time__900049286
+  };
+type CreatorEarnings__578158790 =
+  {
+    adRevenue : Nat;
+    payoutHistory : [PaymentRecord__216844392];
+    subscriptionRevenue : Nat;
+    totalEarnings : Nat;
+    viewPayments : Nat
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DirectMessage__994066101 =
+  {
+    content : Text;
+    id : Text;
+    isRead : Bool;
+    recipient : Principal;
+    sender : Principal;
+    timestamp : Int
+  };
+type ForumCategory__627789997 =
+  {#featureSuggestion; #generalDiscussion; #issueReport};
+type ForumPost__161354061 =
+  {
+    author : Principal;
+    category : ForumCategory__627789997;
+    content : Text;
+    id : Text;
+    replies : [Text];
+    timestamp : Time__900049286;
+    title : Text;
+    upvoteCount : Nat;
+    upvoters : [Principal]
+  };
+type FriendRequest__577060681 =
+  {
+    from : Principal;
+    fromAvatarUrl : Text;
+    fromUsername : Text;
+    timestamp : Int
+  };
+type GameCategory__92905448 =
+  {
+    games : [Game__42905640];
+    id : Text;
+    isNewRelease : Bool;
+    isTrending : Bool;
+    lastUpdated : Time__900049286;
+    name : Text;
+    popularityScore : Nat
+  };
+type GameSource__38880226 = {#igdb; #rawg};
+type Game__42905640 =
+  {
+    category : Text;
+    id : Text;
+    isNewRelease : Bool;
+    isTrending : Bool;
+    lastUpdated : Time__900049286;
+    name : Text;
+    popularityScore : Nat
+  };
+type GroupBadge__408356020 =
+  {
+    assignedTo : [Principal];
+    description : Text;
+    groupId : Text;
+    id : Text;
+    name : Text;
+    storageId : Text;
+    timestamp : Int;
+    uploadedBy : Principal
+  };
+type GroupComment__281618457 =
+  {
+    author : Principal;
+    content : Text;
+    groupId : Text;
+    id : Text;
+    postId : Text;
+    timestamp : Time__900049286
+  };
+type GroupEmote__606700218 =
+  {
+    groupId : Text;
+    id : Text;
+    name : Text;
+    storageId : Text;
+    timestamp : Int;
+    uploadedBy : Principal
+  };
+type GroupGame__293771340 =
+  {
+    gameCover : Text;
+    gameId : Text;
+    gameName : Text;
+    gameSource : GameSource__38880226
+  };
+type GroupPostV2__459381755 =
+  {
+    author : Principal;
+    commentCount : Nat;
+    content : Text;
+    groupId : Text;
+    id : Text;
+    likeCount : Nat;
+    likedBy : [Principal];
+    timestamp : Time__900049286
+  };
+type GroupPost__825614157 =
+  {
+    author : Principal;
+    content : Text;
+    groupId : Text;
+    id : Text;
+    timestamp : Time__900049286
+  };
+type GroupV2__556769246 =
+  {
+    bannedMembers : [Principal];
+    createdAt : Time__900049286;
+    creator : Principal;
+    description : Text;
+    game : ?GroupGame__293771340;
+    id : Text;
+    members : [Principal];
+    moderators : [Principal];
+    name : Text;
+    posts : [Text]
+  };
+type Group__135946080 =
+  {
+    creator : Principal;
+    description : Text;
+    id : Text;
+    members : [Principal];
+    name : Text;
+    posts : [Text]
+  };
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvitationStatus__449301335 =
+  {#accepted; #cancelled; #declined; #pending};
+type InviteCode__761281821 =
+  {code : Text; created : Time__900049286; used : Bool};
+type Language__38428764 =
+  {
+    #chinese;
+    #english;
+    #french;
+    #german;
+    #japanese;
+    #korean;
+    #portuguese;
+    #spanish
+  };
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type LiveStream__598303851 =
+  {
+    category : StreamCategory__529855042;
+    chatMessages : [Text];
+    coHosts : [Principal];
+    engagementScore : Nat;
+    hasAds : Bool;
+    id : Text;
+    is4K : Bool;
+    isLive : Bool;
+    isPromoted : Bool;
+    isUltraLowLatency : Bool;
+    lastHeartbeat : Int;
+    rtmpUrl : Text;
+    source : StreamSource__454789074;
+    startTime : Time__900049286;
+    streamUrl : Text;
+    streamer : Principal;
+    thumbnailUrl : Text;
+    title : Text;
+    viewerCount : Nat
+  };
+type LoyaltyTier__788705082 = {#bronze; #gold; #platinum; #silver};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type ModActionType__727324692 = {#ban; #contentRemoval; #timeout; #warning};
+type ModerationAction__862831945 =
+  {
+    action : ModActionType__727324692;
+    duration : ?Nat;
+    id : Text;
+    moderator : Principal;
+    reason : Text;
+    targetUser : Principal;
+    timestamp : Time__900049286
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewsfeedComment__448580941 =
+  {
+    author : Principal;
+    content : Text;
+    id : Text;
+    postId : Text;
+    timestamp : Time__900049286
+  };
+type NewsfeedPost__722755212 =
+  {
+    author : Principal;
+    commentCount : Nat;
+    content : Text;
+    id : Text;
+    likeCount : Nat;
+    referenceId : ?Text;
+    timestamp : Time__900049286;
+    type_ : {#status; #stream; #video}
+  };
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type NotificationFrequency__64633440 = {#dailyDigest; #instant; #weekly};
+type NotificationPreferences__424666350 =
+  {
+    commentNotifications : Bool;
+    friendRequestNotifications : Bool;
+    importantUpdates : Bool;
+    likeNotifications : Bool;
+    liveStreamNotifications : Bool;
+    newUploadNotifications : Bool;
+    notificationFrequency : NotificationFrequency__64633440;
+    pushNotificationsEnabled : Bool;
+    quietHoursEnd : ?Nat;
+    quietHoursStart : ?Nat;
+    subscriptionNotifications : Bool
+  };
+type Notification__879889657 =
+  {
+    id : Text;
+    message : Text;
+    read : Bool;
+    timestamp : Time__900049286;
+    user : Principal
+  };
+type PayPalDetails__234831749 = {email : Text; encryptedToken : Text};
+type PaymentRecord__216844392 =
+  {
+    amount : Nat;
+    id : Text;
+    referenceId : ?Text;
+    timestamp : Time__900049286;
+    type_ : {#adRevenue; #subscription; #viewPayment};
+    user : Principal
+  };
+type PayoutDetails__484112437 =
+  {
+    #bankAccount : BankAccountDetails__841750956;
+    #cashapp : CashAppDetails__940299459;
+    #paypal : PayPalDetails__234831749
+  };
+type PayoutMethod__802082084 =
+  {
+    addedTime : Time__900049286;
+    details : PayoutDetails__484112437;
+    id : Text;
+    isVerified : Bool;
+    lastUpdated : Time__900049286;
+    type_ : PayoutType__483737987
+  };
+type PayoutType__483737987 = {#bankAccount; #cashapp; #paypal};
+type RSVP__815186634 =
+  {
+    attending : Bool;
+    inviteCode : Text;
+    name : Text;
+    timestamp : Time__900049286
+  };
+type RTMPConnectionLog__1042239160 =
+  {
+    category : ?StreamCategory__529855042;
+    creator : Principal;
+    endTime : ?Time__900049286;
+    errorMessage : ?Text;
+    id : Nat;
+    is4K : Bool;
+    isUltraLowLatency : Bool;
+    startTime : Time__900049286;
+    status : {#active; #completed; #failed};
+    streamId : ?Text;
+    streamKey : Text;
+    streamTitle : ?Text;
+    viewerCount : Nat
+  };
+type ReactionType__31978860 = {#angry; #haha; #like; #love; #sad; #wow};
+type ReportCategory__634236143 =
+  {#copyright; #harassment; #inappropriateContent; #spam};
+type ReportStatus__46397120 = {#dismissed; #pending; #resolved; #reviewed};
+type ReportedContent__131171056 =
+  {
+    #comment : Text;
+    #forumPost : Text;
+    #stream : Text;
+    #user : Principal;
+    #video : Text
+  };
+type RichChatMsg__879436823 =
+  {
+    badgeTier : ?Text;
+    content : Text;
+    id : Text;
+    sender : Principal;
+    streamId : Text;
+    timestamp : Int;
+    username : Text
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type SimulcastConfig__678137654 =
+  {
+    enableKick : Bool;
+    enableTwitch : Bool;
+    enableYoutube : Bool;
+    kickKey : Text;
+    twitchKey : Text;
+    userId : Principal;
+    youtubeKey : Text
+  };
+type StreamAssistantData__488845358 =
+  {
+    burnoutRiskScore : Nat;
+    engagementScore : Nat;
+    generatedAt : Int;
+    growthBottlenecks : [Text];
+    lowEngagementAlerts : [Text];
+    peakViewers : Nat;
+    pollSuggestions : [Text];
+    streamId : Text;
+    suggestedTags : [Text];
+    suggestedTitle : Text;
+    toxicityAlerts : Nat
+  };
+type StreamCategory__529855042 = {#dj; #gaming; #irl; #justChatting};
+type StreamClip__890210983 =
+  {
+    clipUrl : Text;
+    createdAt : Int;
+    creatorId : Principal;
+    endTime : Int;
+    hypeScore : Nat;
+    id : Text;
+    shareCount : Nat;
+    startTime : Int;
+    streamId : Text;
+    title : Text
+  };
+type StreamSource__454789074 = {#rtmp; #web};
+type StripeConfiguration__96897619 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Subscription__231062474 =
+  {
+    creator : Principal;
+    id : Text;
+    isActive : Bool;
+    startTime : Time__900049286;
+    subscriber : Principal
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type UserLoyalty__183596347 =
+  {
+    points : Nat;
+    tier : LoyaltyTier__788705082;
+    totalComments : Nat;
+    totalLikes : Nat;
+    totalShares : Nat;
+    totalWatchSeconds : Nat;
+    userId : Principal
+  };
+type UserProfile__491224006 =
+  {
+    accountType : ?AccountType__448164167;
+    adOptIn : Bool;
+    avatarUrl : ?Text;
+    bio : Text;
+    displayName : Text;
+    earnings : CreatorEarnings__578158790;
+    followers : Nat;
+    following : Nat;
+    friends : [Principal];
+    has4KStreaming : Bool;
+    isNewStreamer : Bool;
+    isVerifiedCreator : Bool;
+    languagePreference : Language__38428764;
+    notificationPreferences : NotificationPreferences__424666350;
+    payoutMethods : [PayoutMethod__802082084];
+    rtmpStreamKey : ?Text;
+    streamCount : Nat;
+    uploadedVideos : [Text];
+    username : Text
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+type VideoType__755763552 = {#long; #short};
+type VideoType__841721618 = {#long; #short};
+type Video__127466529 =
+  {
+    commentCount : Nat;
+    description : Text;
+    engagementScore : Nat;
+    hasAds : Bool;
+    id : Text;
+    is4K : Bool;
+    likeCount : Nat;
+    objectStorageId : ?Text;
+    thumbnailUrl : Text;
+    title : Text;
+    uploadTime : Time__900049286;
+    uploader : Principal;
+    videoType : VideoType__841721618;
+    videoUrl : Text;
+    viewCount : Nat
+  };
+type ViewerEngagement__108513393 =
+  {
+    interactions : Nat;
+    score : Nat;
+    streamId : Text;
+    username : Text;
+    viewer : Principal;
+    watchSeconds : Nat
+  };
+type WatchHistoryEntry__80418820 =
+  {
+    objectStorageId : ?Text;
+    thumbnailUrl : Text;
+    title : Text;
+    videoId : Text;
+    videoType : VideoType__755763552;
+    watchedAt : Int
+  };
+type WatchParty__340629239 =
+  {
+    contentId : Text;
+    contentType : Text;
+    createdAt : Int;
+    hostId : Principal;
+    id : Text;
+    isLive : Bool;
+    participants : [Principal];
+    title : Text
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable allTimePeakViewers : {var value : Nat};
+  stable var bannedUsers :
+    {var root : Node__46230540<Principal, Bool>; var size : Nat__490723111};
+  stable var bookmarkStore :
+    {
+      var root : Node__46230540<Principal, Set__532252804<Text>>;
+      var size : Nat__490723111
+    };
+  stable var chatRateLimit :
+    {
+      var root : Node__46230540<Principal, (Int, Nat)>;
+      var size : Nat__490723111
+    };
+  stable var clipModerators :
+    {
+      var root : Node__46230540<Principal, [Principal]>;
+      var size : Nat__490723111
+    };
+  stable var coStreamInvitations :
+    {
+      var root : Node__46230540<Text, CoStreamInvitation__759264613>;
+      var size : Nat__490723111
+    };
+  stable var comments :
+    {
+      var root : Node__46230540<Text, Comment__473346131>;
+      var size : Nat__490723111
+    };
+  stable var contactInquiries :
+    {
+      var root : Node__46230540<Nat, ContactInquiry__938954691>;
+      var size : Nat__490723111
+    };
+  stable var contentReports :
+    {
+      var root : Node__46230540<Text, ContentReport__1047027283>;
+      var size : Nat__490723111
+    };
+  stable var dmStore :
+    {
+      var root :
+        Node__46230540<Text, List__415060402<DirectMessage__994066101>>;
+      var size : Nat__490723111
+    };
+  stable var followers :
+    {
+      var root : Node__46230540<Principal, [Principal]>;
+      var size : Nat__490723111
+    };
+  stable var following :
+    {
+      var root : Node__46230540<Principal, [Principal]>;
+      var size : Nat__490723111
+    };
+  stable var forumPosts :
+    {
+      var root : Node__46230540<Text, ForumPost__161354061>;
+      var size : Nat__490723111
+    };
+  stable var friendRequestStore :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<FriendRequest__577060681>>;
+      var size : Nat__490723111
+    };
+  stable var gameCategories :
+    {
+      var root : Node__46230540<Text, GameCategory__92905448>;
+      var size : Nat__490723111
+    };
+  stable var gameCategoriesInitialized : Bool;
+  stable var games :
+    {
+      var root : Node__46230540<Text, Game__42905640>;
+      var size : Nat__490723111
+    };
+  stable var groupBadgeStore :
+    {
+      var root : Node__46230540<Text, List__415060402<GroupBadge__408356020>>;
+      var size : Nat__490723111
+    };
+  stable var groupComments :
+    {
+      var root : Node__46230540<Text, GroupComment__281618457>;
+      var size : Nat__490723111
+    };
+  stable var groupEmoteStore :
+    {
+      var root : Node__46230540<Text, List__415060402<GroupEmote__606700218>>;
+      var size : Nat__490723111
+    };
+  stable var groupPosts :
+    {
+      var root : Node__46230540<Text, GroupPost__825614157>;
+      var size : Nat__490723111
+    };
+  stable var groupPostsV2 :
+    {
+      var root : Node__46230540<Text, GroupPostV2__459381755>;
+      var size : Nat__490723111
+    };
+  stable var groups :
+    {
+      var root : Node__46230540<Text, Group__135946080>;
+      var size : Nat__490723111
+    };
+  stable var groupsV2 :
+    {
+      var root : Node__46230540<Text, GroupV2__556769246>;
+      var size : Nat__490723111
+    };
+  stable inviteState :
+    {
+      var inviteCodes : Map__605269027<Text, InviteCode__761281821>;
+      var rsvps : Map__605269027<Text, RSVP__815186634>
+    };
+  stable var likes :
+    {var root : Node__46230540<Text, [Principal]>; var size : Nat__490723111};
+  stable var liveStreams :
+    {
+      var root : Node__46230540<Text, LiveStream__598303851>;
+      var size : Nat__490723111
+    };
+  stable var moderationActions :
+    {
+      var root : Node__46230540<Text, ModerationAction__862831945>;
+      var size : Nat__490723111
+    };
+  stable var mutedUsers :
+    {
+      var root : Node__46230540<Principal, [Principal]>;
+      var size : Nat__490723111
+    };
+  stable var newFriendStore :
+    {
+      var root : Node__46230540<Principal, List__415060402<Principal>>;
+      var size : Nat__490723111
+    };
+  stable var newsfeed :
+    {
+      var root : Node__46230540<Text, NewsfeedPost__722755212>;
+      var size : Nat__490723111
+    };
+  stable var newsfeedComments :
+    {
+      var root : Node__46230540<Text, NewsfeedComment__448580941>;
+      var size : Nat__490723111
+    };
+  stable var nextContactInquiryId : Nat;
+  stable var nextRtmpLogId : Nat;
+  stable var notifications :
+    {
+      var root : Node__46230540<Principal, [Notification__879889657]>;
+      var size : Nat__490723111
+    };
+  stable var paymentRecords :
+    {
+      var root : Node__46230540<Text, PaymentRecord__216844392>;
+      var size : Nat__490723111
+    };
+  stable var reactions :
+    {
+      var root :
+        Node__46230540<Text,
+                        Map__605269027<Principal, ReactionType__31978860>>;
+      var size : Nat__490723111
+    };
+  stable var richChatMessages :
+    {
+      var root : Node__46230540<Text, List__415060402<RichChatMsg__879436823>>;
+      var size : Nat__490723111
+    };
+  stable var rtmpConnectionLogs :
+    {
+      var root : Node__46230540<Nat, RTMPConnectionLog__1042239160>;
+      var size : Nat__490723111
+    };
+  stable var shareCounts :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable var simulcastConfigs :
+    {
+      var root : Node__46230540<Principal, SimulcastConfig__678137654>;
+      var size : Nat__490723111
+    };
+  stable var streamAssistantData :
+    {
+      var root : Node__46230540<Text, StreamAssistantData__488845358>;
+      var size : Nat__490723111
+    };
+  stable var streamClips :
+    {
+      var root : Node__46230540<Text, StreamClip__890210983>;
+      var size : Nat__490723111
+    };
+  stable var streamLikes :
+    {var root : Node__46230540<Text, [Principal]>; var size : Nat__490723111};
+  stable var stripeConfig : ?StripeConfiguration__96897619;
+  stable var subscriptions :
+    {
+      var root : Node__46230540<Text, Subscription__231062474>;
+      var size : Nat__490723111
+    };
+  stable var toxicityAlerts :
+    {var root : Node__46230540<Text, [Text]>; var size : Nat__490723111};
+  stable var userLoyalty :
+    {
+      var root : Node__46230540<Principal, UserLoyalty__183596347>;
+      var size : Nat__490723111
+    };
+  stable var userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__491224006>;
+      var size : Nat__490723111
+    };
+  stable var userWatchHistory :
+    {
+      var root : Node__46230540<Principal, [WatchHistoryEntry__80418820]>;
+      var size : Nat__490723111
+    };
+  stable var videos :
+    {
+      var root : Node__46230540<Text, Video__127466529>;
+      var size : Nat__490723111
+    };
+  stable var viewerEngagementStore :
+    {
+      var root :
+        Node__46230540<Text,
+                        Map__605269027<Principal, ViewerEngagement__108513393>>;
+      var size : Nat__490723111
+    };
+  stable var watchParties :
+    {
+      var root : Node__46230540<Text, WatchParty__340629239>;
+      var size : Nat__490723111
+    }
+};
